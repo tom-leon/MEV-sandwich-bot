@@ -1,0 +1,37 @@
+[package]
+name = "mev-sandwich-bot"
+version = "0.1.0"
+edition = "2021"
+description = "An educational, testnet-only Uniswap V2 sandwich bot written in Rust. For learning MEV mechanics."
+license = "MIT"
+
+# ---------------------------------------------------------------------------
+# Dependencies
+#
+# `alloy` is the modern Rust toolkit for Ethereum (the successor to ethers-rs).
+# We use the umbrella crate with the "full" feature so we get providers,
+# signers, the `sol!` macro, primitives, etc. in one place.
+# ---------------------------------------------------------------------------
+[dependencies]
+alloy = { version = "1.7", features = ["full"] }
+
+# Async runtime + stream helpers
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+
+# Error handling
+eyre = "0.6"
+
+# Config from environment variables / .env file
+dotenvy = "0.15"
+
+# Structured logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Serde (used for config + pretty output)
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = true
